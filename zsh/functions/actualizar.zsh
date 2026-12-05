@@ -6,7 +6,7 @@ _trezor_suite_upgrade() {
   local latest_base_url="https://data.trezor.io/suite/releases/desktop/latest"
   local signing_key_url="https://trezor.io/security/satoshilabs-2021-signing-key.asc"
   local target="/opt/trezor-suite/Trezor-Suite.AppImage"
-  local key_fpr="EB483B26B078A4AA1B6F425EE21B6950A2ECB65C"
+  local key_fpr="EB483B26B078A4AA1B6F425EE21B6950A2ECB65C"  # gitleaks:allow (public GPG key fingerprint, not a secret)
   local temp_dir gpg_home latest_yml app_name app_url sig_url app_path sig_path key_path
   local expected_sha512 actual_sha512 installed_sha512 imported_fpr backup_path
 
