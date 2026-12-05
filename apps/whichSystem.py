@@ -4,6 +4,7 @@
 import subprocess
 import sys
 from termcolor import colored
+from typing import Optional
 
 
 def print_colored(string, color):
@@ -17,13 +18,14 @@ ip_address = sys.argv[1]
 result = subprocess.run(["ping", "-c", "1", ip_address], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 stdout = result.stdout.decode("utf-8")
 
+ttl: Optional[int]
 try:
     ttl_index = stdout.index("ttl=") + 4
     ttl = int(stdout[ttl_index:stdout.index(" ", ttl_index)])
 except ValueError:
     ttl = None
 
-if ttl >= 0 and ttl <= 64:
+if ttl is not None and 0 <= ttl <= 64:
     os_name = "Linux"
     color = "blue"
     print_colored("\n                                    ", "cyan")
@@ -36,7 +38,7 @@ if ttl >= 0 and ttl <= 64:
     print_colored(" ███████████ █████ ████ █████ ░░████████ █████ █████", "cyan")
     print_colored("░░░░░░░░░░░ ░░░░░ ░░░░ ░░░░░   ░░░░░░░░ ░░░░░ ░░░░░ ", "cyan")
     print_colored("\n\n", "cyan")
-elif ttl >= 65 and ttl <= 128:
+elif ttl is not None and 65 <= ttl <= 128:
     os_name = "Windows"
     color = "yellow"
     print_colored("\n                                   ", "cyan")
