@@ -1,0 +1,4 @@
+{
+  "saltar": ["^apps/kitty/kitty\\.conf$", "^install\\.sh$", "^install_mac\\.sh$", "^zsh/functions/actualizar\\.zsh$"],
+  "rastro_desde": "7261a2b882cd57b39931d6389cf79bf563839819"
+}
